@@ -1,0 +1,106 @@
+@startuml
+interface Admin {
+    +uid: string
+    +name: string
+    +email: string
+    +role: "admin"
+    +createdAt: Timestamp
+}
+interface Employee {
+    +uid: string
+    +name: string
+    +email: string
+    +empId: string
+    +designation?: string | undefined
+    +monthlySalary: number
+    +cnic?: string | undefined
+    +address?: string | undefined
+    +createdBy: string
+    +createdAt: Timestamp
+    +isActive?: boolean | undefined
+}
+interface AttendanceRecord {
+    +employeeUid: string
+    +date: string
+    +status: AttendanceStatus
+    +inTime?: Timestamp | undefined
+    +outTime?: Timestamp | undefined
+    +leaveReason?: string | undefined
+    +markedBy: string
+    +lateMinutes?: number | undefined
+    +earlyLeaveHours?: number | undefined
+    +overtimeHours?: number | undefined
+    +overtimeStatus?: "approved" | "rejected" | undefined
+    +overtimeReason?: string | null | undefined
+    +imageUrl?: string | undefined
+    +createdAt: Timestamp
+    +updatedAt?: Timestamp | undefined
+}
+interface Holiday {
+    +date: string
+    +reason?: string | undefined
+    +createdAt: Timestamp
+}
+interface SalaryReport {
+    +employeeUid: string
+    +employeeName: string
+    +empId: string
+    +monthlySalary: number
+    +presentDays: number
+    +leaveDays: number
+    +offDays: number
+    +unmarkedDays: number
+    +holidayDays: number
+    +lateCount: number
+    +halfDayCount: number
+    +earlyLeaveHours: number
+    +offDeduction: number
+    +lateDeduction: number
+    +halfDayDeduction: number
+    +earlyLeaveDeduction: number
+    +totalDeductions: number
+    +netSalary: number
+}
+interface AttendanceStats {
+    +presentDays: number
+    +leaveDays: number
+    +offDays: number
+    +lateDays: number
+    +halfDayDays: number
+    +earlyLeaveHours: number
+    +estimatedNetSalary: number
+}
+interface PortalSettings {
+    +currency?: string | undefined
+    +logoUrl?: string | undefined
+    +darkLogoUrl?: string | undefined
+    +lightLogoUrl?: string | undefined
+    +portalLightLogoUrl?: string | undefined
+    +portalDarkLogoUrl?: string | undefined
+    +loginLightLogoUrl?: string | undefined
+    +loginDarkLogoUrl?: string | undefined
+    +salaryStartDay?: number | undefined
+    +officeStartTime?: string | undefined
+    +officeEndTime?: string | undefined
+    +lateMarkAfterMinutes?: number | undefined
+    +enableCameraCapture?: boolean | undefined
+    +updatedAt?: Timestamp | undefined
+}
+interface SalaryPayment {
+    +id?: string | undefined
+    +employeeUid: string
+    +salaryMonthKey: string
+    +amount: number
+    +paidAt: Timestamp
+    +paidBy: string
+    +notes?: string | undefined
+}
+interface DeductionCalculation {
+    +offDeduction: number
+    +lateDeduction: number
+    +halfDayDeduction: number
+    +earlyLeaveDeduction: number
+    +totalDeductions: number
+}
++cn(inputs: ClassValue[]): string
+@enduml
