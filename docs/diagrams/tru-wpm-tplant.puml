@@ -102,5 +102,17 @@ interface DeductionCalculation {
     +earlyLeaveDeduction: number
     +totalDeductions: number
 }
-+cn(inputs: ClassValue[]): string
+Employee "1" --> "0..*" AttendanceRecord : registra >
+Employee "1" --> "0..*" SalaryPayment : recibe >
+Employee "1" o-- "0..*" SalaryReport : resume >
+Admin "1" --> "0..*" Employee : crea >
+Admin "1" --> "0..*" AttendanceRecord : marca >
+Admin "1" --> "0..*" SalaryPayment : aprueba >
+SalaryReport "1" *-- "1" DeductionCalculation : compone >
+AttendanceStats ..> AttendanceRecord : resume
+SalaryReport ..> AttendanceRecord : consolida
+SalaryReport ..> Holiday : consulta festivos
+AttendanceRecord ..> Holiday : consulta festivos
+PortalSettings ..> AttendanceRecord : parametrizacion
+PortalSettings ..> SalaryReport : parametrizacion
 @enduml
