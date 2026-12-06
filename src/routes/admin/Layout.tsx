@@ -71,12 +71,12 @@ export const AdminLayout: React.FC = () => {
         ) : logoUrl ? (
           <img
             src={logoUrl}
-            alt="Portal Logo"
+            alt="TRU::WPM Logo"
             className="h-12 w-auto mb-2 object-contain"
           />
         ) : (
           <h1 className="text-2xl font-bold text-primary dark:text-primary">
-            No Logo
+            TRU::WPM
           </h1>
         )}
       </div>

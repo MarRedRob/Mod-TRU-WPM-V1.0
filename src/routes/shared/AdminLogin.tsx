@@ -92,7 +92,7 @@ export const AdminLogin: React.FC = () => {
           <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-3xl bg-white dark:bg-slate-900 shadow-xl shadow-emerald-900/20 ring-1 ring-slate-200 dark:ring-slate-800">
             <img
               src={logoUrl}
-              alt="Attendance Portal"
+              alt="TRU::WPM"
               className="h-12 w-12 object-contain"
             />
           </div>
@@ -162,8 +162,7 @@ export const AdminLogin: React.FC = () => {
         </Card>
 
         <p className="mt-8 text-center text-xs text-slate-400 dark:text-slate-600">
-          &copy; {new Date().getFullYear()} Attendance Portal. All rights
-          reserved.
+          &copy; {new Date().getFullYear()} TRU::WPM. All rights reserved.
         </p>
       </div>
     </div>

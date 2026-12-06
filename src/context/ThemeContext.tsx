@@ -15,7 +15,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
     // Check localStorage first
-    const savedTheme = localStorage.getItem("attendance-portal-theme") as Theme;
+    const savedTheme = localStorage.getItem("tru-wpm-theme") as Theme;
     if (savedTheme) {
       return savedTheme;
     }
@@ -38,7 +38,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     root.classList.add(theme);
 
     // Save to localStorage
-    localStorage.setItem("attendance-portal-theme", theme);
+    localStorage.setItem("tru-wpm-theme", theme);
   }, [theme]);
 
   const toggleTheme = () => {

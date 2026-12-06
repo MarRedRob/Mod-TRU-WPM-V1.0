@@ -46,12 +46,12 @@ export const EmployeeLayout: React.FC = () => {
               ) : logoUrl ? (
                 <img
                   src={logoUrl}
-                  alt="Portal Logo"
+                  alt="TRU::WPM Logo"
                   className="h-10 w-auto object-contain"
                 />
               ) : (
                 <h1 className="text-2xl font-bold text-primary dark:text-primary tracking-tight">
-                  No Logo
+                  TRU::WPM
                 </h1>
               )}
             </div>
