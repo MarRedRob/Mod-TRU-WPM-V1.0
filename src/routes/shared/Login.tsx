@@ -92,7 +92,7 @@ export const Login: React.FC = () => {
           <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-3xl bg-white dark:bg-slate-900 shadow-xl shadow-blue-100/50 dark:shadow-none ring-1 ring-slate-100 dark:ring-slate-800">
             <img
               src={logoUrl}
-              alt="Attendance Portal"
+              alt="TRU::WPM"
               className="h-12 w-12 object-contain"
             />
           </div>
@@ -107,7 +107,7 @@ export const Login: React.FC = () => {
         <Card className="border-0 shadow-2xl shadow-blue-900/5 dark:shadow-none ring-1 ring-slate-200/50 dark:ring-slate-800 dark:bg-slate-900/50 dark:backdrop-blur-sm">
           <CardHeader className="space-y-1 pb-6 text-center">
             <CardTitle className="text-xl font-semibold text-slate-900 dark:text-white">
-              Attendance Portal
+              TRU::WPM
             </CardTitle>
             <CardDescription className="text-slate-500 dark:text-slate-400">
               Manage your attendance and view reports
@@ -127,7 +127,7 @@ export const Login: React.FC = () => {
               </div>
               <div className="absolute inset-0 flex translate-y-full items-center justify-center transition-transform duration-200 group-hover:translate-y-0">
                 <span className="flex items-center gap-2">
-                  Continue to Attendance Portal
+                  Continue to TRU::WPM
                   <CheckCircle2 className="h-5 w-5" />
                 </span>
               </div>
@@ -162,8 +162,7 @@ export const Login: React.FC = () => {
         </Card>
 
         <p className="mt-8 text-center text-xs text-slate-400 dark:text-slate-500">
-          &copy; {new Date().getFullYear()} Attendance Portal. All rights
-          reserved.
+          &copy; {new Date().getFullYear()} TRU::WPM. All rights reserved.
         </p>
       </div>
     </div>

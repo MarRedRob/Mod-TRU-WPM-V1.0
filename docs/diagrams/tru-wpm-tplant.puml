@@ -5,41 +5,67 @@ interface Admin {
     +email: string
     +role: "admin"
     +createdAt: Timestamp
+    +addAdmin(uid: string, email: string, name: string): void
+    +getAdmin(uid: string): Admin [0..1]
+    +getAllAdmins(): Admin [*]
 }
 interface Employee {
     +uid: string
     +name: string
     +email: string
     +empId: string
-    +designation?: string | undefined
+    +designation: string [0..1]
     +monthlySalary: number
-    +cnic?: string | undefined
-    +address?: string | undefined
+    +cnic: string [0..1]
+    +address: string [0..1]
     +createdBy: string
     +createdAt: Timestamp
-    +isActive?: boolean | undefined
+    +isActive: boolean [0..1]
+    +addEmployee(uid: string, email: string, name: string, empId: string, monthlySalary: number, createdBy: string): void
+    +toggleEmployeeStatus(uid: string, isActive: boolean): void
+    +updateEmployee(uid: string, updates: Object): void
+    +getEmployee(uid: string): Employee [0..1]
+    +getAllEmployees(): Employee [*]
+    +deleteEmployee(uid: string): void
+    +getEmployeePayments(employeeUid: string): SalaryPayment [*]
 }
 interface AttendanceRecord {
     +employeeUid: string
     +date: string
     +status: AttendanceStatus
-    +inTime?: Timestamp | undefined
-    +outTime?: Timestamp | undefined
-    +leaveReason?: string | undefined
+    +inTime: Timestamp [0..1]
+    +outTime: Timestamp [0..1]
+    +leaveReason: string [0..1]
     +markedBy: string
-    +lateMinutes?: number | undefined
-    +earlyLeaveHours?: number | undefined
-    +overtimeHours?: number | undefined
-    +overtimeStatus?: "approved" | "rejected" | undefined
-    +overtimeReason?: string | null | undefined
-    +imageUrl?: string | undefined
+    +lateMinutes: number [0..1]
+    +earlyLeaveHours: number [0..1]
+    +overtimeHours: number [0..1]
+    +overtimeStatus: "approved" | "rejected" [0..1]
+    +overtimeReason: string [0..1]
+    +imageUrl: string [0..1]
     +createdAt: Timestamp
-    +updatedAt?: Timestamp | undefined
+    +updatedAt: Timestamp [0..1]
+    +markAttendance(employeeUid: string, status: AttendanceStatus, markedBy: string, leaveReason: string [0..1], isEarlyOff: boolean [0..1], imageUrl: string [0..1]): void
+    +getAttendanceForDate(dateStr: string, employeeUid: string [0..1]): AttendanceRecord [*]
+    +getMonthlyAttendance(employeeUid: string, salaryMonthKey: string): AttendanceRecord [*]
+    +updateAttendance(dateStr: string, employeeUid: string, updates: Object): void
+    +deleteAttendance(dateStr: string, employeeUid: string): void
+    +adminUpsertAttendance(employeeUid: string, dateStr: string, data: Object): void
+    +recomputeMonthlyAttendanceStatus(salaryMonthKey: string): void
+    +isLate(time: Date, startTime: string [0..1], bufferMinutes: number [0..1]): Boolean
+    +getLateStatus(time: Date, startTime: string [0..1], bufferMinutes: number [0..1]): string
+    +calculateEarlyLeaveHours(outTime: Date, endTime: string [0..1]): number
+    +calculateOvertimeHours(outTime: Date, endTime: string [0..1]): number
 }
 interface Holiday {
     +date: string
-    +reason?: string | undefined
+    +reason: string [0..1]
     +createdAt: Timestamp
+    +addHoliday(dateStr: string, reason: string [0..1]): void
+    +getHoliday(dateStr: string): Holiday [0..1]
+    +getMonthHolidays(salaryMonthKey: string): Holiday [*]
+    +deleteHoliday(dateStr: string): void
+    +markAllSundaysForYear(year: number): void
 }
 interface SalaryReport {
     +employeeUid: string
@@ -60,6 +86,11 @@ interface SalaryReport {
     +earlyLeaveDeduction: number
     +totalDeductions: number
     +netSalary: number
+    +calculateMonthlySalary(employeeUid: string, salaryMonthKey: string): SalaryReport [0..1]
+    +generateMonthlyReport(salaryMonthKey: string): SalaryReport [*]
+    +calculateNetSalary(monthlySalary: number, totalDeductions: number): number
+    +getSalaryMonthKey(date: Date [0..1], startDay: number [0..1]): string
+    +getSalaryMonthDates(salaryMonthKey: string, startDay: number [0..1]): Object
 }
 interface AttendanceStats {
     +presentDays: number
@@ -71,29 +102,33 @@ interface AttendanceStats {
     +estimatedNetSalary: number
 }
 interface PortalSettings {
-    +currency?: string | undefined
-    +logoUrl?: string | undefined
-    +darkLogoUrl?: string | undefined
-    +lightLogoUrl?: string | undefined
-    +portalLightLogoUrl?: string | undefined
-    +portalDarkLogoUrl?: string | undefined
-    +loginLightLogoUrl?: string | undefined
-    +loginDarkLogoUrl?: string | undefined
-    +salaryStartDay?: number | undefined
-    +officeStartTime?: string | undefined
-    +officeEndTime?: string | undefined
-    +lateMarkAfterMinutes?: number | undefined
-    +enableCameraCapture?: boolean | undefined
-    +updatedAt?: Timestamp | undefined
+    +currency: string [0..1]
+    +logoUrl: string [0..1]
+    +darkLogoUrl: string [0..1]
+    +lightLogoUrl: string [0..1]
+    +portalLightLogoUrl: string [0..1]
+    +portalDarkLogoUrl: string [0..1]
+    +loginLightLogoUrl: string [0..1]
+    +loginDarkLogoUrl: string [0..1]
+    +salaryStartDay: number [0..1]
+    +officeStartTime: string [0..1]
+    +officeEndTime: string [0..1]
+    +lateMarkAfterMinutes: number [0..1]
+    +enableCameraCapture: boolean [0..1]
+    +updatedAt: Timestamp [0..1]
+    +getPortalSettings(): PortalSettings [0..1]
+    +updatePortalSettings(settings: Object): void
 }
 interface SalaryPayment {
-    +id?: string | undefined
+    +id: string [0..1]
     +employeeUid: string
     +salaryMonthKey: string
     +amount: number
     +paidAt: Timestamp
     +paidBy: string
-    +notes?: string | undefined
+    +notes: string [0..1]
+    +addSalaryPayment(payment: Object): void
+    +getSalaryPayments(salaryMonthKey: string): SalaryPayment [*]
 }
 interface DeductionCalculation {
     +offDeduction: number
@@ -101,6 +136,7 @@ interface DeductionCalculation {
     +halfDayDeduction: number
     +earlyLeaveDeduction: number
     +totalDeductions: number
+    +calculateDeductions(monthlySalary: number, offDays: number, lateCount: number, earlyLeaveHours: number, halfDayCount: number [0..1]): DeductionCalculation
 }
 Employee "1" --> "0..*" AttendanceRecord : registra >
 Employee "1" --> "0..*" SalaryPayment : recibe >
